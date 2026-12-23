@@ -24,8 +24,8 @@ export const skills = [
     items: ['HTML', 'CSS', 'JavaScript', 'Tailwind CSS', 'Next.js']
   },
   {
-    category: 'Core Development',
-    items: ['REST APIs', 'Authentication', 'State Management', 'Performance', 'Testing', 'Architecture', 'Debugging']
+    category: 'Core Skills',
+    items: ['DSA', 'OS', 'OOPS', 'CN', 'DBMS']
   },
   {
     category: 'Backend',
@@ -33,26 +33,27 @@ export const skills = [
   },
   {
     category: 'Database',
-    items: ['MySQL', 'MongoDB', 'PostgreSQL', 'ChromaDB']
+    items: ['MySQL', 'MongoDB']
   },
   {
     category: 'Tools',
-    items: ['Git', 'GitHub', 'Docker', 'VS Code', 'Postman']
+    items: ['Git', 'GitHub', 'Docker', 'VS Code']
   },
   {
     category: 'Cloud & Deployment',
-    items: ['Vercel', 'AWS', 'Netlify']
+    items: ['Vercel', 'AWS', 'Render', 'Azure']
   }
 ];
 
 export const projects = [
   {
-    id: 'vault-stream',
-    title: 'Gesture Translator',
-    description: 'A real-time sign language translation system to recognize hand gestures via webcam and convert them into text for deaf communication.',
-    tags: ['Python', 'OpenCV', 'MediaPipe', 'TensorFlow/Keras','Computer Vision','Deep Learning (CNN)'],
-    github: 'https://github.com/shiva12pra/Hand-Gesture',
-    live: '#',
+    id: 'brief-ready',
+    title: 'BriefReady',
+    description:
+      'An AI-powered Project Brief Review System for freelancers and small teams. It analyses a pasted client request before development starts, separates confirmed facts from assumptions, and produces an evidence-backed review, prioritised clarification questions, and an editable draft brief ready for PDF export.',
+    tags: ['Python', 'React.js', 'FastAPI', 'Tailwind CSS', 'Google Gemini API'],
+    github: 'https://github.com/shiva12pra/BriefReady',
+    live: 'https://brief-ready-pi-gold.vercel.app/',
     featured: true
   },
   {
@@ -65,12 +66,13 @@ export const projects = [
     featured: true
   },
   {
-    id: 'Industry AI',
-    title: 'Swaram Industry AI',
-    description: 'This modern React + TypeScript web app simulates an AI-agent-powered smart factory dashboard, showcasing real-time machine health, production flow, inventory, safety, and automated decision-making.',
-    tags: ['Unity', 'C#', 'OpenCV', 'MongoDB','ARcore','Node.js'],
-    github: 'https://github.com/shiva12pra/swaram-industry-ai',
-    live: 'https://swaram-industry-ai.vercel.app',
+    id: 'wastewise-ai',
+    title: 'WasteWiseAI',
+    description:
+      'Predictive & Demand-Driven Waste Collection: An AI-powered platform that predicts bin fill levels, prioritizes collection needs, and optimizes waste-collection routes using simulated IoT, GIS, and fleet data.',
+    tags: ['React.js', 'TypeScript', 'Tailwind CSS', 'Leaflet (GIS Mapping)', 'Recharts (Data Visualization)'],
+    github: 'https://github.com/shiva12pra/WastewiseAI',
+    live: 'https://wastewise-ai-null.vercel.app/',
     featured: false
   },
   {

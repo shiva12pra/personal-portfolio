@@ -88,7 +88,7 @@ function App() {
 
             <div className="flex items-center gap-2.5">
               <a
-                href="/resume.pdf"
+                href="/Shiva_pradeep_resume.pdf"
                 target="_blank"
                 rel="noreferrer"
                 className="hidden items-center gap-1.5 rounded-lg border border-[#E7E5E4] bg-[#FFFFFF] px-3.5 py-2 text-xs font-medium text-[#171717] transition hover:border-[#171717] sm:inline-flex"
@@ -142,7 +142,7 @@ function App() {
                   ))}
                   <div className="mt-2 flex items-center gap-2 border-t border-[#E7E5E4] pt-3">
                     <a
-                      href="/resume.pdf"
+                      href="/Shiva_pradeep_resume.pdf"
                       target="_blank"
                       rel="noreferrer"
                       className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-[#E7E5E4] bg-[#FFFFFF] px-3.5 py-2.5 text-xs font-medium text-[#171717]"

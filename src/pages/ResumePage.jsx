@@ -36,7 +36,7 @@ function ResumePage() {
           </div>
 
           <a
-            href="/resume.pdf"
+            href="/Shiva_pradeep_resume.pdf"
             download
             className="inline-flex w-fit items-center gap-2 rounded-lg bg-[#171717] px-5 py-2.5 text-sm font-medium text-[#FAF9F6] transition hover:bg-[#C66A3D]"
           >
