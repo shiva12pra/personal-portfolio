@@ -1,51 +1,85 @@
-import { FaArrowUp, FaGithub, FaLinkedin, FaEnvelope } from 'react-icons/fa';
-import { Link } from 'react-router-dom';
+import { FaArrowUp, FaGithub, FaLinkedin, FaEnvelope, FaFileAlt } from 'react-icons/fa';
 import { contactLinks } from '../data/siteData';
 
 function Footer() {
-  return (
-    <footer className="border-t border-white/10 bg-slate-950/90 text-slate-400">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid gap-8 rounded-[2rem] border border-white/10 bg-white/5 p-6 shadow-lift backdrop-blur-xl lg:grid-cols-[1.1fr_auto_auto] lg:items-center">
-          <div>
-            <p className="text-sm uppercase tracking-[0.35em] text-cyan-300">Portfolio footer</p>
-            <p className="mt-3 max-w-xl text-sm leading-7 text-slate-300">
-              Built for people who want the short version fast: who I am, what I build, and how to reach me.
-            </p>
-            <p className="mt-2 text-xs text-slate-500">© 2026 Shiva Pradeep. All rights reserved.</p>
-          </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <Link to="/" className="rounded-full border border-white/10 bg-slate-950/60 px-4 py-2 text-sm text-slate-200 transition hover:border-cyan-400/40 hover:text-white">Home</Link>
-            <Link to="/projects" className="rounded-full border border-white/10 bg-slate-950/60 px-4 py-2 text-sm text-slate-200 transition hover:border-cyan-400/40 hover:text-white">Projects</Link>
-            <Link to="/resume" className="rounded-full border border-white/10 bg-slate-950/60 px-4 py-2 text-sm text-slate-200 transition hover:border-cyan-400/40 hover:text-white">Resume</Link>
-            <Link to="/contact" className="rounded-full border border-white/10 bg-slate-950/60 px-4 py-2 text-sm text-slate-200 transition hover:border-cyan-400/40 hover:text-white">Contact</Link>
-          </div>
-          <div className="flex items-center gap-3 justify-self-start lg:justify-self-end">
-            {contactLinks.map((c) => {
-              const url = c.value;
-              const key = c.label;
-              let Icon = null;
-              if (url.includes('github.com')) Icon = FaGithub;
-              else if (url.includes('linkedin.com')) Icon = FaLinkedin;
-              else if (url.startsWith('mailto:')) Icon = FaEnvelope;
+  const emailUrl =
+    contactLinks.find((c) => c.label === 'Email')?.value || 'mailto:shivapradeepnadikudi@gmail.com';
+  const emailText = emailUrl.replace('mailto:', '');
+  const githubUrl = contactLinks.find((c) => c.label === 'GitHub')?.value || '#';
+  const linkedInUrl = contactLinks.find((c) => c.label === 'LinkedIn')?.value || '#';
 
-              return (
-                <a
-                  key={key}
-                  href={url}
-                  target={url.startsWith('http') ? '_blank' : undefined}
-                  rel={url.startsWith('http') ? 'noreferrer' : undefined}
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-white/10 bg-slate-950/60 text-slate-300 transition hover:border-cyan-400/40 hover:text-white"
-                >
-                  {Icon ? <Icon /> : key}
-                </a>
-              );
-            })}
-            <button
-              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-              className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-gradient-to-r from-cyan-500/10 to-fuchsia-500/10 px-4 py-2 text-sm text-slate-100 transition hover:border-cyan-400/40 hover:text-white"
+  return (
+    <footer className="border-t border-[#E5E7EB] bg-[#171C26] text-slate-300">
+      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+        {/* Top Row: Direct Contact CTA */}
+        <div className="flex flex-col justify-between gap-6 pb-8 md:flex-row md:items-center">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-wider text-[#C66A3D]">Contact</p>
+            <h2 className="mt-1.5 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+              Let&apos;s build something together.
+            </h2>
+            <p className="mt-1 text-sm font-medium text-slate-400">
+              Hyderabad, India · Open to internships and engineering roles
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href={emailUrl}
+              className="inline-flex items-center gap-2 rounded-lg bg-[#C66A3D] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#b55d32]"
             >
-              <FaArrowUp /> Top
+              <FaEnvelope className="text-xs" />
+              <span>{emailText}</span>
+            </a>
+            <a
+              href="/resume.pdf"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-semibold text-white transition hover:border-white/30 hover:bg-white/10"
+            >
+              <FaFileAlt className="text-xs text-[#C66A3D]" />
+              Resume
+            </a>
+          </div>
+        </div>
+
+        {/* Bottom Bar */}
+        <div className="flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center">
+          <div className="flex items-center gap-3">
+            <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-[#C66A3D] text-[11px] font-bold text-white">
+              SP
+            </span>
+            <p className="text-xs font-medium text-slate-400">
+              © {new Date().getFullYear()} Shiva Pradeep. All rights reserved.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5">
+            <a
+              href={githubUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-white/25 hover:text-white"
+            >
+              <FaGithub className="text-xs text-[#C66A3D]" />
+              GitHub
+            </a>
+            <a
+              href={linkedInUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-white/25 hover:text-white"
+            >
+              <FaLinkedin className="text-xs text-[#C66A3D]" />
+              LinkedIn
+            </a>
+            <button
+              type="button"
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              aria-label="Scroll back to top"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-white transition hover:border-[#C66A3D] hover:bg-[#C66A3D]"
+            >
+              Top <FaArrowUp className="text-[10px]" />
             </button>
           </div>
         </div>

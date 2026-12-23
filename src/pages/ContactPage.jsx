@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { FaEnvelope, FaLinkedin, FaGithub, FaMapMarkerAlt, FaTelegramPlane, FaCopy } from 'react-icons/fa';
+import { FaEnvelope, FaLinkedin, FaGithub, FaMapMarkerAlt, FaCopy, FaCheck } from 'react-icons/fa';
 import { contactLinks } from '../data/siteData';
 
 const initialForm = { name: '', email: '', subject: '', message: '' };
@@ -11,7 +11,9 @@ function ContactPage() {
   const [submitting, setSubmitting] = useState(false);
   const [copyStatus, setCopyStatus] = useState('');
 
-  const emailAddress = contactLinks.find((item) => item.label === 'Email')?.value.replace('mailto:', '') || 'hello@example.com';
+  const emailAddress =
+    contactLinks.find((item) => item.label === 'Email')?.value.replace('mailto:', '') ||
+    'shivapradeepnadikudi@gmail.com';
   const linkedInUrl = contactLinks.find((item) => item.label === 'LinkedIn')?.value || '#';
   const githubUrl = contactLinks.find((item) => item.label === 'GitHub')?.value || '#';
 
@@ -51,7 +53,7 @@ function ContactPage() {
   const copyEmail = async () => {
     try {
       await navigator.clipboard.writeText(emailAddress);
-      setCopyStatus('Copied!');
+      setCopyStatus('Copied');
       setTimeout(() => setCopyStatus(''), 2500);
     } catch {
       setCopyStatus('Copy failed');
@@ -59,168 +61,178 @@ function ContactPage() {
   };
 
   return (
-    <div className="px-4 pt-8 pb-10 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-7xl">
-        <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="rounded-[2rem] border border-white/10 bg-white/5 p-8 shadow-lift backdrop-blur-xl">
-          <p className="text-xs uppercase tracking-[0.35em] text-cyan-300">Contact</p>
-          <h1 className="mt-4 text-4xl font-semibold tracking-tight text-white sm:text-5xl">Let&apos;s connect and build something memorable.</h1>
-          <p className="mt-4 max-w-3xl text-slate-400 leading-8">
-            If the project is interesting, practical, or ambitious, I&apos;m happy to talk. The fastest way to reach me is by email, but the form works too.
-          </p>
+    <div className="pb-10 pt-6 sm:pt-8">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35 }}
+          className="border-b border-[#E5E7EB] pb-5"
+        >
+          <p className="text-xs font-bold uppercase tracking-widest text-[#C66A3D]">Contact</p>
+          <h1 className="mt-1 text-3xl font-extrabold tracking-tight text-[#09090B] sm:text-4xl">
+            Get in touch
+          </h1>
         </motion.div>
 
-        <div className="mt-8 grid gap-6 lg:grid-cols-[0.94fr_1.06fr]">
-          <div className="space-y-6 rounded-[2rem] border border-white/10 bg-slate-950/70 p-6 shadow-lift backdrop-blur-xl">
-            <div>
-              <p className="text-xs uppercase tracking-[0.35em] text-cyan-300">Let&apos;s connect</p>
-              <h2 className="mt-4 text-3xl font-semibold text-white">I&apos;m open to internships, collaborations, and interesting product work.</h2>
-              <p className="mt-4 text-slate-400 leading-7">I reply quickly to messages that are clear about the goal, timeline, and what needs to be built.</p>
-            </div>
-
-            <div className="grid gap-4">
-              <div className="rounded-[1.5rem] border border-white/10 bg-white/5 p-4">
-                <div className="flex items-center gap-4">
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-cyan-400/10 text-cyan-300"><FaEnvelope /></span>
-                  <div>
-                    <p className="text-sm font-semibold text-white">Email</p>
-                    <a href={`mailto:${emailAddress}`} className="mt-1 text-sm text-slate-400 transition hover:text-white">{emailAddress}</a>
+        <div className="mt-8 grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
+          <div className="space-y-3.5">
+            <div className="rounded-xl border border-[#E7E5E4] bg-[#FFFFFF] p-4 shadow-card">
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex min-w-0 items-center gap-3">
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#E7E5E4] bg-[#FAF9F6] text-[#C66A3D]">
+                    <FaEnvelope className="text-sm" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-[11px] font-medium uppercase tracking-wider text-[#737373]">
+                      Email
+                    </p>
+                    <a
+                      href={`mailto:${emailAddress}`}
+                      className="block truncate text-sm font-medium text-[#171717] transition hover:text-[#C66A3D]"
+                    >
+                      {emailAddress}
+                    </a>
                   </div>
                 </div>
-              </div>
-              <div className="rounded-[1.5rem] border border-white/10 bg-white/5 p-4">
-                <div className="flex items-center gap-4">
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-cyan-400/10 text-cyan-300"><FaLinkedin /></span>
-                  <div>
-                    <p className="text-sm font-semibold text-white">LinkedIn</p>
-                    <a href={linkedInUrl} target="_blank" rel="noreferrer" className="mt-1 text-sm text-slate-400 transition hover:text-white">linkedin.com/in/nadikudi-shiva-pradeep-42734a320</a>
-                  </div>
-                </div>
-              </div>
-              <div className="rounded-[1.5rem] border border-white/10 bg-white/5 p-4">
-                <div className="flex items-center gap-4">
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-cyan-400/10 text-cyan-300"><FaGithub /></span>
-                  <div>
-                    <p className="text-sm font-semibold text-white">GitHub</p>
-                    <a href={githubUrl} target="_blank" rel="noreferrer" className="mt-1 text-sm text-slate-400 transition hover:text-white">github.com/shiva12pra</a>
-                  </div>
-                </div>
-              </div>
-              <div className="rounded-[1.5rem] border border-white/10 bg-white/5 p-4">
-                <div className="flex items-center gap-4">
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-cyan-400/10 text-cyan-300"><FaMapMarkerAlt /></span>
-                  <div>
-                    <p className="text-sm font-semibold text-white">Location</p>
-                    <p className="mt-1 text-sm text-slate-400">India</p>
-                  </div>
-                </div>
+                <button
+                  type="button"
+                  onClick={copyEmail}
+                  aria-label="Copy email address"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[#E7E5E4] bg-[#FAF9F6] px-2.5 py-1.5 text-xs font-medium text-[#171717] transition hover:border-[#171717]"
+                >
+                  {copyStatus === 'Copied' ? <FaCheck className="text-emerald-600" /> : <FaCopy />}
+                  {copyStatus || 'Copy'}
+                </button>
               </div>
             </div>
 
-            <div className="rounded-[1.5rem] border border-cyan-400/20 bg-cyan-400/10 p-5">
-              <div className="flex items-center justify-between gap-4">
-                <div>
-                  <p className="text-sm font-semibold text-white">Available for opportunities</p>
-                  <p className="mt-2 text-sm text-slate-300">Open to internships, full-time roles, and exciting projects.</p>
-                </div>
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-white/10 text-cyan-200">
-                  <FaTelegramPlane />
-                </span>
+            <a
+              href={linkedInUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-3 rounded-xl border border-[#E7E5E4] bg-[#FFFFFF] p-4 shadow-card transition hover:border-[#171717]/40"
+            >
+              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#E7E5E4] bg-[#FAF9F6] text-[#C66A3D]">
+                <FaLinkedin className="text-sm" />
+              </span>
+              <div className="min-w-0">
+                <p className="text-[11px] font-medium uppercase tracking-wider text-[#737373]">
+                  LinkedIn
+                </p>
+                <p className="truncate text-sm font-medium text-[#171717]">
+                  linkedin.com/in/nadikudi-shiva-pradeep-42734a320
+                </p>
+              </div>
+            </a>
+
+            <a
+              href={githubUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-3 rounded-xl border border-[#E7E5E4] bg-[#FFFFFF] p-4 shadow-card transition hover:border-[#171717]/40"
+            >
+              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#E7E5E4] bg-[#FAF9F6] text-[#C66A3D]">
+                <FaGithub className="text-sm" />
+              </span>
+              <div className="min-w-0">
+                <p className="text-[11px] font-medium uppercase tracking-wider text-[#737373]">
+                  GitHub
+                </p>
+                <p className="truncate text-sm font-medium text-[#171717]">github.com/shiva12pra</p>
+              </div>
+            </a>
+
+            <div className="flex items-center gap-3 rounded-xl border border-[#E7E5E4] bg-[#FFFFFF] p-4 shadow-card">
+              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#E7E5E4] bg-[#FAF9F6] text-[#C66A3D]">
+                <FaMapMarkerAlt className="text-sm" />
+              </span>
+              <div>
+                <p className="text-[11px] font-medium uppercase tracking-wider text-[#737373]">
+                  Location
+                </p>
+                <p className="text-sm font-medium text-[#171717]">Hyderabad, India</p>
               </div>
             </div>
           </div>
 
-          <div className="rounded-[2rem] border border-white/10 bg-slate-950/70 p-6 shadow-lift backdrop-blur-xl">
-            <div className="mb-6">
-              <p className="text-xs uppercase tracking-[0.35em] text-cyan-300">Send me a message</p>
-              <h2 className="mt-4 text-3xl font-semibold text-white">Tell me what you want to build.</h2>
-            </div>
-            <form onSubmit={handleSubmit} className="space-y-5">
+          <div className="rounded-xl border border-[#E7E5E4] bg-[#FFFFFF] p-6 shadow-card">
+            <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid gap-4 sm:grid-cols-2">
                 <label className="block">
-                  <span className="text-sm font-medium text-slate-300">Your Name</span>
+                  <span className="text-xs font-medium text-[#171717]">Name</span>
                   <input
                     type="text"
                     name="name"
                     value={form.name}
                     onChange={handleChange}
-                    className="mt-2 w-full rounded-[1.25rem] border border-white/10 bg-slate-950/80 px-4 py-3 text-sm text-slate-100 outline-none transition focus:border-cyan-400/40 focus:ring-2 focus:ring-cyan-400/15"
+                    className="mt-1.5 w-full rounded-lg border border-[#E7E5E4] bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#171717] outline-none transition focus:border-[#C66A3D] focus:ring-1 focus:ring-[#C66A3D]"
                     placeholder="Your name"
                     required
                   />
                 </label>
                 <label className="block">
-                  <span className="text-sm font-medium text-slate-300">Your Email</span>
+                  <span className="text-xs font-medium text-[#171717]">Email</span>
                   <input
                     type="email"
                     name="email"
                     value={form.email}
                     onChange={handleChange}
-                    className="mt-2 w-full rounded-[1.25rem] border border-white/10 bg-slate-950/80 px-4 py-3 text-sm text-slate-100 outline-none transition focus:border-cyan-400/40 focus:ring-2 focus:ring-cyan-400/15"
+                    className="mt-1.5 w-full rounded-lg border border-[#E7E5E4] bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#171717] outline-none transition focus:border-[#C66A3D] focus:ring-1 focus:ring-[#C66A3D]"
                     placeholder="name@example.com"
                     required
                   />
                 </label>
               </div>
+
               <label className="block">
-                <span className="text-sm font-medium text-slate-300">Subject</span>
+                <span className="text-xs font-medium text-[#171717]">Subject</span>
                 <input
                   type="text"
                   name="subject"
                   value={form.subject}
                   onChange={handleChange}
-                  className="mt-2 w-full rounded-[1.25rem] border border-white/10 bg-slate-950/80 px-4 py-3 text-sm text-slate-100 outline-none transition focus:border-cyan-400/40 focus:ring-2 focus:ring-cyan-400/15"
-                  placeholder="What would you like to discuss?"
+                  className="mt-1.5 w-full rounded-lg border border-[#E7E5E4] bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#171717] outline-none transition focus:border-[#C66A3D] focus:ring-1 focus:ring-[#C66A3D]"
+                  placeholder="Subject"
                   required
                 />
               </label>
+
               <label className="block">
-                <span className="text-sm font-medium text-slate-300">Your Message</span>
+                <span className="text-xs font-medium text-[#171717]">Message</span>
                 <textarea
                   name="message"
-                  rows="6"
+                  rows="5"
                   value={form.message}
                   onChange={handleChange}
-                  className="mt-2 w-full rounded-[1.5rem] border border-white/10 bg-slate-950/80 px-4 py-3 text-sm text-slate-100 outline-none transition focus:border-cyan-400/40 focus:ring-2 focus:ring-cyan-400/15"
-                  placeholder="Tell me about your project, timeline, and goals."
+                  className="mt-1.5 w-full rounded-lg border border-[#E7E5E4] bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#171717] outline-none transition focus:border-[#C66A3D] focus:ring-1 focus:ring-[#C66A3D]"
+                  placeholder="Write your message..."
                   required
                 />
               </label>
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                {status.message && (
-                  <p className={`text-sm ${status.type === 'success' ? 'text-emerald-300' : 'text-rose-300'}`}>{status.message}</p>
+
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                {status.message ? (
+                  <p
+                    role="status"
+                    className={`text-sm ${
+                      status.type === 'success' ? 'text-emerald-700' : 'text-rose-600'
+                    }`}
+                  >
+                    {status.message}
+                  </p>
+                ) : (
+                  <span />
                 )}
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-cyan-400 via-blue-500 to-fuchsia-500 px-6 py-3 text-sm font-semibold text-slate-950 transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex items-center justify-center rounded-lg bg-[#171717] px-6 py-2.5 text-sm font-medium text-[#FAF9F6] transition hover:bg-[#C66A3D] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {submitting ? 'Sending...' : 'Send Message'}
                 </button>
               </div>
             </form>
-          </div>
-        </div>
-
-        <div className="mt-6 rounded-[2rem] border border-white/10 bg-white/5 p-5 shadow-lift backdrop-blur-xl">
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-            <div>
-              <p className="text-sm text-slate-400">Prefer email?</p>
-              <p className="mt-2 text-white">
-                Drop me a mail at{' '}
-                <a href={`mailto:${emailAddress}`} className="font-semibold text-cyan-300 transition hover:text-white">{emailAddress}</a>
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={copyEmail}
-                className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-slate-950/70 px-5 py-3 text-sm font-semibold text-slate-100 transition hover:border-cyan-400/40 hover:text-white"
-              >
-                <FaCopy />
-                Copy Email
-              </button>
-              {copyStatus && <span className="text-sm text-emerald-300">{copyStatus}</span>}
-            </div>
           </div>
         </div>
       </div>
