@@ -48,7 +48,7 @@ function ProjectsPage() {
 
   return (
     <div className="pb-12 pt-6 sm:pt-8">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16">
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -78,11 +78,10 @@ function ProjectsPage() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setActiveCategory(category)}
-                  className={`rounded-lg border px-3.5 py-1.5 text-xs font-semibold transition ${
-                    active
-                      ? 'border-[#09090B] bg-[#09090B] text-white'
-                      : 'border-[#E5E7EB] bg-white text-[#374151] hover:border-[#09090B] hover:text-[#09090B]'
-                  }`}
+                  className={`rounded-lg border px-3.5 py-1.5 text-xs font-semibold transition ${active
+                    ? 'border-[#09090B] bg-[#09090B] text-white'
+                    : 'border-[#E5E7EB] bg-white text-[#374151] hover:border-[#09090B] hover:text-[#09090B]'
+                    }`}
                 >
                   {category}
                 </button>

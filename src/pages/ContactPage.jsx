@@ -62,7 +62,7 @@ function ContactPage() {
 
   return (
     <div className="pb-10 pt-6 sm:pt-8">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
@@ -215,9 +215,8 @@ function ContactPage() {
                 {status.message ? (
                   <p
                     role="status"
-                    className={`text-sm ${
-                      status.type === 'success' ? 'text-emerald-700' : 'text-rose-600'
-                    }`}
+                    className={`text-sm ${status.type === 'success' ? 'text-emerald-700' : 'text-rose-600'
+                      }`}
                   >
                     {status.message}
                   </p>

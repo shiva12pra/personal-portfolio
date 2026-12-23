@@ -10,7 +10,7 @@ function Footer() {
 
   return (
     <footer className="border-t border-[#E5E7EB] bg-[#171C26] text-slate-300">
-      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="w-full px-5 py-10 sm:px-8 lg:px-12 xl:px-16">
         {/* Top Row: Direct Contact CTA */}
         <div className="flex flex-col justify-between gap-6 pb-8 md:flex-row md:items-center">
           <div>

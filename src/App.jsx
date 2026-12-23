@@ -36,11 +36,10 @@ function App() {
     <MotionConfig reducedMotion="user">
       <div className="flex min-h-screen flex-col bg-[#FAF9F6] text-[#171717]">
         <header
-          className={`sticky top-0 z-50 border-b border-[#E7E5E4] transition-all duration-200 ${
-            scrolled ? 'bg-[#FAF9F6]/90 py-2.5 backdrop-blur-md' : 'bg-[#FAF9F6] py-3.5'
-          }`}
+          className={`sticky top-0 z-50 border-b border-[#E7E5E4] transition-all duration-200 ${scrolled ? 'bg-[#FAF9F6]/90 py-2.5 backdrop-blur-md' : 'bg-[#FAF9F6] py-3.5'
+            }`}
         >
-          <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+          <div className="flex w-full items-center justify-between gap-4 px-5 sm:px-8 lg:px-12 xl:px-16">
             <Link
               to="/"
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
@@ -65,10 +64,9 @@ function App() {
                   to={item.path}
                   end={item.path === '/'}
                   className={({ isActive }) =>
-                    `relative rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C66A3D] ${
-                      isActive
-                        ? 'text-[#09090B]'
-                        : 'text-[#374151] hover:bg-[#F3F0EA] hover:text-[#09090B]'
+                    `relative rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C66A3D] ${isActive
+                      ? 'text-[#09090B]'
+                      : 'text-[#374151] hover:bg-[#F3F0EA] hover:text-[#09090B]'
                     }`
                   }
                 >
@@ -126,17 +124,16 @@ function App() {
                 transition={{ duration: 0.2 }}
                 className="overflow-hidden border-t border-[#E7E5E4] bg-[#FAF9F6] md:hidden"
               >
-                <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4 sm:px-6">
+                <div className="flex w-full flex-col gap-1 px-5 py-4 sm:px-8">
                   {navItems.map((item) => (
                     <NavLink
                       key={item.path}
                       to={item.path}
                       end={item.path === '/'}
                       className={({ isActive }) =>
-                        `rounded-lg px-3.5 py-2.5 text-sm font-medium transition-colors ${
-                          isActive
-                            ? 'bg-[#FFFFFF] text-[#171717] ring-1 ring-[#E7E5E4]'
-                            : 'text-[#737373] hover:bg-[#FFFFFF] hover:text-[#171717]'
+                        `rounded-lg px-3.5 py-2.5 text-sm font-medium transition-colors ${isActive
+                          ? 'bg-[#FFFFFF] text-[#171717] ring-1 ring-[#E7E5E4]'
+                          : 'text-[#737373] hover:bg-[#FFFFFF] hover:text-[#171717]'
                         }`
                       }
                     >

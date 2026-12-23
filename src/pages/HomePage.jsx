@@ -10,7 +10,7 @@ function HomePage() {
     <div>
       {/* Hero */}
       <section className="border-b border-[#E5E7EB] bg-[#F2F2F2] pt-8 sm:pt-12">
-        <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:px-8">
+        <div className="grid w-full items-center gap-8 px-5 sm:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:px-12 xl:px-16">
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -56,7 +56,7 @@ function HomePage() {
 
       {/* Projects */}
       <section className="border-b border-[#E5E7EB] py-8 sm:py-10">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16">
           <div className="mb-5 flex items-end justify-between gap-4">
             <div>
               <p className="text-xs font-bold uppercase tracking-wider text-[#C66A3D]">Work</p>
@@ -80,7 +80,7 @@ function HomePage() {
 
       {/* Technical Skills */}
       <section className="border-b border-[#E5E7EB] bg-white py-8 sm:py-10">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16">
           <div className="mb-5">
             <p className="text-xs font-bold uppercase tracking-wider text-[#C66A3D]">Stack</p>
             <h2 className="mt-1 text-2xl font-extrabold text-[#09090B] sm:text-3xl">Technical Skills</h2>
@@ -96,7 +96,7 @@ function HomePage() {
 
       {/* Education */}
       <section className="py-8 sm:py-10">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16">
           <div className="mb-5 flex items-end justify-between gap-4">
             <div>
               <p className="text-xs font-bold uppercase tracking-wider text-[#C66A3D]">
